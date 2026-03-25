@@ -1,0 +1,12 @@
+--- REMOTE ---
+origin	git@github.com:InnovatorVansh/Portfolio.git (fetch)
+origin	git@github.com:InnovatorVansh/Portfolio.git (push)
+
+--- FETCH ---
+
+--- BRANCHES ---
+* main
+  remotes/origin/main
+
+--- LOG --ALL ---
+cf80da4 Initial commit: Complete Portfolio Setup

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
+import { useRole } from '../hooks/useRole';
 
 const navLinks = [
   { name: 'Home', href: '#home' },
@@ -13,12 +14,19 @@ const navLinks = [
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
+  const [isLocked, setIsLocked] = useState(false);
+  const { role, toggleRole } = useRole();
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
     };
     window.addEventListener('scroll', handleScroll);
+    
+    // Check if the portfolio should be locked to one role
+    const searchParams = new URLSearchParams(window.location.search);
+    setIsLocked(searchParams.get('locked') === 'true');
+    
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -43,6 +51,14 @@ const Navbar = () => {
             <a href="#contact" className="px-5 py-2 rounded-full border border-white/20 text-white text-sm hover:bg-white/10 transition-colors">
               Contact Me
             </a>
+            {!isLocked && (
+              <button 
+                onClick={toggleRole}
+                className="ml-2 px-4 py-2 rounded-full border border-primary/40 text-primary text-xs font-semibold uppercase tracking-wider hover:bg-primary/10 transition-colors"
+              >
+                Switch to {role === 'frontend' ? 'Data Science' : 'Frontend'}
+              </button>
+            )}
           </div>
 
           <div className="md:hidden flex items-center">
@@ -69,6 +85,14 @@ const Navbar = () => {
                 {link.name}
               </a>
             ))}
+            {!isLocked && (
+              <button
+                onClick={() => { toggleRole(); setIsOpen(false); }}
+                className="w-full text-left block px-3 py-3 text-sm font-bold text-primary hover:bg-primary/10 rounded-md uppercase tracking-wider mt-2 border-t border-white/10"
+              >
+                Switch to {role === 'frontend' ? 'Data Science' : 'Frontend'} View
+              </button>
+            )}
           </div>
         </div>
       )}

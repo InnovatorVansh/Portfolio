@@ -1,44 +1,76 @@
 import React from 'react';
 import SectionHeading from '../components/SectionHeading';
 import { motion } from 'framer-motion';
+import { useRole } from '../hooks/useRole';
 
-const skillCategories = [
-  {
-    title: 'Frontend Development',
-    skills: [
-      { name: 'React.js', level: 90, color: 'text-cyan-400', bg: 'bg-cyan-400' },
-      { name: 'JavaScript (ES6+)', level: 85, color: 'text-yellow-400', bg: 'bg-yellow-400' },
-      { name: 'HTML5', level: 95, color: 'text-orange-500', bg: 'bg-orange-500' },
-      { name: 'CSS3 / Tailwind', level: 90, color: 'text-blue-500', bg: 'bg-blue-500' },
-    ]
-  },
-  {
-    title: 'Tools & Ecosystem',
-    skills: [
-      { name: 'Git', level: 85, color: 'text-red-500', bg: 'bg-red-500' },
-      { name: 'GitHub', level: 90, color: 'text-gray-300', bg: 'bg-gray-300' },
-      { name: 'Vercel', level: 80, color: 'text-white', bg: 'bg-white' },
-      { name: 'Figma', level: 75, color: 'text-pink-500', bg: 'bg-pink-500' },
-    ]
-  },
-  {
-    title: 'Core Computing',
-    skills: [
-      { name: 'Data Structures & Algorithms', level: 80, color: 'text-emerald-400', bg: 'bg-emerald-400' },
-      { name: 'Database Management Systems', level: 75, color: 'text-indigo-400', bg: 'bg-indigo-400' },
-      { name: 'Operating Systems', level: 70, color: 'text-violet-400', bg: 'bg-violet-400' },
-    ]
-  }
-];
+const skillCategories = {
+  web: [
+    {
+      title: 'Frontend Development',
+      skills: [
+        { name: 'React.js', level: 90, color: 'text-cyan-400', bg: 'bg-cyan-400' },
+        { name: 'JavaScript (ES6+)', level: 85, color: 'text-yellow-400', bg: 'bg-yellow-400' },
+        { name: 'HTML5', level: 95, color: 'text-orange-500', bg: 'bg-orange-500' },
+        { name: 'CSS3 / Tailwind', level: 90, color: 'text-blue-500', bg: 'bg-blue-500' },
+      ]
+    },
+    {
+      title: 'Tools & Ecosystem',
+      skills: [
+        { name: 'Git', level: 85, color: 'text-red-500', bg: 'bg-red-500' },
+        { name: 'GitHub', level: 90, color: 'text-gray-300', bg: 'bg-gray-300' },
+        { name: 'Vercel', level: 80, color: 'text-white', bg: 'bg-white' },
+        { name: 'Figma', level: 75, color: 'text-pink-500', bg: 'bg-pink-500' },
+      ]
+    },
+    {
+      title: 'Core Computing',
+      skills: [
+        { name: 'Data Structures & Algorithms', level: 80, color: 'text-emerald-400', bg: 'bg-emerald-400' },
+        { name: 'Database Management Systems', level: 75, color: 'text-indigo-400', bg: 'bg-indigo-400' },
+        { name: 'Operating Systems', level: 70, color: 'text-violet-400', bg: 'bg-violet-400' },
+      ]
+    }
+  ],
+  ds: [
+    {
+      title: 'Data Science & Analytics',
+      skills: [
+        { name: 'Python', level: 90, color: 'text-yellow-400', bg: 'bg-yellow-400' },
+        { name: 'Machine Learning', level: 85, color: 'text-cyan-400', bg: 'bg-cyan-400' },
+        { name: 'Data Analytics', level: 90, color: 'text-orange-500', bg: 'bg-orange-500' },
+        { name: 'Pandas / NumPy', level: 85, color: 'text-blue-400', bg: 'bg-blue-400' },
+      ]
+    },
+    {
+      title: 'Tools & Ecosystem',
+      skills: [
+        { name: 'SQL / MySQL', level: 85, color: 'text-blue-500', bg: 'bg-blue-500' },
+        { name: 'Power BI / Tableau', level: 80, color: 'text-yellow-500', bg: 'bg-yellow-500' },
+        { name: 'Jupyter / Excel', level: 90, color: 'text-orange-400', bg: 'bg-orange-400' },
+        { name: 'Git & GitHub', level: 85, color: 'text-red-500', bg: 'bg-red-500' },
+      ]
+    },
+    {
+      title: 'Core Computing',
+      skills: [
+        { name: 'Data Structures & Algorithms', level: 80, color: 'text-emerald-400', bg: 'bg-emerald-400' },
+        { name: 'Database Management Systems', level: 85, color: 'text-indigo-400', bg: 'bg-indigo-400' },
+        { name: 'Statistical Modeling', level: 75, color: 'text-violet-400', bg: 'bg-violet-400' },
+      ]
+    }
+  ]
+};
 
 const Skills = () => {
+  const { role } = useRole();
   return (
     <section id="skills" className="py-24 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading title="Technical Skills" subtitle="Technologies and core concepts I specialize in." />
         
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {skillCategories.map((category, catIndex) => (
+          {(role === 'ds' ? skillCategories.ds : skillCategories.web).map((category, catIndex) => (
             <motion.div 
               key={catIndex}
               initial={{ opacity: 0, y: 30 }}

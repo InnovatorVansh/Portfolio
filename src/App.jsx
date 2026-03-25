@@ -7,9 +7,13 @@ import Skills from './sections/Skills';
 import Projects from './sections/Projects';
 import Experience from './sections/Experience';
 import Certifications from './sections/Certifications';
+import DataScienceCertifications from './sections/DataScienceCertifications';
 import Contact from './sections/Contact';
+import DataScienceProjects from './sections/DataScienceProjects';
+import { useRole } from './hooks/useRole';
 
 function App() {
+  const { role } = useRole();
   return (
     <div className="relative bg-background text-gray-200 min-h-screen font-sans selection:bg-primary/30 selection:text-white">
       {/* Ambient background blobs for modern feel */}
@@ -25,9 +29,9 @@ function App() {
         <Hero />
         <About />
         <Skills />
-        <Projects />
-        <Experience />
-        <Certifications />
+        {role === 'ds' ? <DataScienceProjects /> : <Projects />}
+        {role !== 'ds' && <Experience />}
+        {role === 'ds' ? <DataScienceCertifications /> : <Certifications />}
         <Contact />
       </main>
       
